@@ -1,0 +1,125 @@
+{
+  "name": "review-pins",
+  "version": "0.1.0",
+  "description": "Pin UI/UX review comments on any element of your site while it runs in development: a drop-in React widget plus a framework-agnostic API (memory, JSON file or PostgreSQL storage).",
+  "keywords": [
+    "review",
+    "feedback",
+    "comments",
+    "annotations",
+    "pins",
+    "ui",
+    "ux",
+    "qa",
+    "react",
+    "nextjs",
+    "design-review"
+  ],
+  "license": "MIT",
+  "author": "Sebastiano Piccione",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/piccionesebastiano/review-pins.git"
+  },
+  "homepage": "https://github.com/piccionesebastiano/review-pins#readme",
+  "bugs": {
+    "url": "https://github.com/piccionesebastiano/review-pins/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./schema.sql": "./sql/schema.sql",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "review-pins": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "sql",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsup && node scripts/write-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "node e2e/run.mjs",
+    "sync-schema": "node scripts/sync-schema.mjs",
+    "check": "node scripts/sync-schema.mjs --check && npm run typecheck && npm run test:coverage && npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "pg": ">=8",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "pg": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "pg": "^8.23.1",
+    "playwright-core": "^1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  },
+  "typesVersions": {
+    "*": {
+      "react": [
+        "./dist/react.d.ts"
+      ],
+      "server": [
+        "./dist/server.d.ts"
+      ],
+      "node": [
+        "./dist/node.d.ts"
+      ]
+    }
+  }
+}
