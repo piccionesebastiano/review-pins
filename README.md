@@ -20,7 +20,7 @@ Reviewers click "+ Comment", tap the element, and write a note: it shows up as a
 npm install review-pins
 ```
 
-The package is ESM-only (Node.js 20+). The widget needs React 18 or later (tested with React 19). `pg` is needed only for the PostgreSQL store and CLI.
+The package is ESM-only (Node.js 22+). The widget needs React 18 or later (tested with React 19). `pg` is needed only for the PostgreSQL store and CLI.
 
 ## Quick start (Next.js App Router)
 
